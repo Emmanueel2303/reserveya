@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReserveYa | Página pública de reservas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260406b" />
+  </head>
+  <body data-page="booking">
+    <header class="topbar container">
+      <a class="brand" href="./index.html" aria-label="ReserveYa inicio">
+        <span class="brand-mark">RY</span>
+        <span>
+          <strong>ReserveYa</strong>
+          <small>Página pública</small>
+        </span>
+      </a>
+
+      <nav class="topnav">
+        <a id="public-auth-link" href="./auth.html#login">Soy negocio</a>
+      </nav>
+    </header>
+
+    <main class="container booking-page">
+      <section class="public-hero panel-card" id="public-hero">
+        <span class="tag-pill" data-bind="coverTag"></span>
+        <h1 data-bind="businessName"></h1>
+        <p class="public-subtitle" data-bind="publicHeadline"></p>
+        <div class="summary-meta">
+          <span id="public-rating-summary" hidden></span>
+          <span data-bind="category"></span>
+          <span data-bind="city"></span>
+          <span data-bind="hoursLabel"></span>
+        </div>
+        <p class="lead" data-bind="publicSubheadline"></p>
+        <p class="public-support" data-bind="about"></p>
+      </section>
+
+      <nav class="public-section-nav panel-card">
+        <a href="#servicios">Servicios</a>
+        <a href="#informacion">Información</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#resenas">Reseñas</a>
+      </nav>
+
+      <section class="public-layout">
+        <div class="public-main">
+          <article class="panel-card" id="servicios">
+            <div class="card-title">
+              <span class="mini-label">Servicios</span>
+              <h2>Escoge tu cita</h2>
+            </div>
+            <div id="service-list" class="booking-service-list"></div>
+          </article>
+
+          <article class="panel-card public-info" id="informacion">
+            <div class="card-title">
+              <span class="mini-label">Información</span>
+              <h2>Datos del negocio</h2>
+            </div>
+            <div class="info-list">
+              <div>
+                <span>Dirección</span>
+                <strong data-bind="address"></strong>
+              </div>
+              <div>
+                <span>WhatsApp</span>
+                <strong data-bind="whatsapp"></strong>
+              </div>
+              <div>
+                <span>Horarios</span>
+                <strong id="schedule-summary"></strong>
+              </div>
+              <div>
+                <span>Soporte</span>
+                <strong data-bind="supportMessage"></strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card public-portfolio" id="portafolio" hidden>
+            <div class="card-title">
+              <span class="mini-label">Portafolio</span>
+              <h2>Así luce el resultado</h2>
+            </div>
+            <div class="portfolio-grid" id="portfolio-list"></div>
+          </article>
+
+          <article class="panel-card public-team" id="equipo" hidden>
+            <div class="card-title">
+              <span class="mini-label">Equipo</span>
+              <h2>Quiénes atienden tu negocio</h2>
+            </div>
+            <div class="team-card-grid" id="team-list"></div>
+          </article>
+
+          <article class="panel-card public-reviews" id="resenas" hidden>
+            <div class="card-title">
+              <span class="mini-label">Reseñas</span>
+              <h2>Lo que dicen tus clientes</h2>
+            </div>
+
+            <div class="review-summary" id="review-summary">
+              <div class="review-summary-score">
+                <strong id="review-average-score">0.0</strong>
+                <span id="review-total-count">0 reseñas</span>
+              </div>
+              <div class="review-summary-bars" id="review-breakdown"></div>
+            </div>
+
+            <div class="review-card-grid" id="review-list"></div>
+          </article>
+        </div>
+
+        <aside class="panel-card booking-aside">
+          <div class="card-title">
+            <span class="mini-label" data-bind="bookingPanelLabel"></span>
+            <h2>Completa tus datos</h2>
+          </div>
+
+          <form id="booking-form" class="form-grid">
+            <label class="full-width">
+              Servicio
+              <select id="booking-service"></select>
+            </label>
+
+            <label>
+              Dia
+              <select id="booking-day"></select>
+            </label>
+
+            <div class="full-width">
+              <span class="field-label">Horarios disponibles</span>
+              <div id="slot-grid" class="slot-grid"></div>
+            </div>
+
+            <label>
+              Nombre completo
+              <input
+                id="client-name"
+                name="clientName"
+                type="text"
+                placeholder="Tu nombre completo"
+                required
+              />
+            </label>
+
+            <label>
+              Teléfono
+              <input
+                id="client-phone"
+                name="clientPhone"
+                type="tel"
+                placeholder="+57 300 000 0000"
+                required
+              />
+              <small class="form-help">Usaremos este WhatsApp para confirmarte la cita y avisarte cualquier cambio.</small>
+            </label>
+
+            <label class="full-width" id="email-wrapper">
+              Correo opcional
+              <input id="client-email" name="clientEmail" type="email" placeholder="Tu correo" />
+            </label>
+
+            <label class="full-width" id="address-wrapper" hidden>
+              Dirección para domicilio
+              <textarea
+                id="client-address"
+                name="clientAddress"
+                rows="3"
+                placeholder="Dirección completa"
+              ></textarea>
+            </label>
+
+            <button class="primary-button wide" type="submit">Confirmar cita</button>
+          </form>
+
+          <div class="success-box" id="booking-feedback">
+            Selecciona un servicio y un horario para confirmar la cita.
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./js/app-core.js?v=20260406b"></script>
+    <script src="./js/booking-page.js?v=20260406b"></script>
+    <script src="./js/main.js?v=20260406b"></script>
+  </body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReserveYa | Activar plan y cobro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260406b" />
+  </head>
+  <body data-page="checkout">
+    <header class="topbar container">
+      <a class="brand" href="./index.html" aria-label="ReserveYa inicio">
+        <span class="brand-mark">RY</span>
+        <span>
+          <strong>ReserveYa</strong>
+          <small>Activacion y cobro</small>
+        </span>
+      </a>
+
+      <nav class="topnav">
+        <a href="./auth.html#register">Volver al registro</a>
+        <a href="./auth.html#login">Iniciar sesión</a>
+      </nav>
+    </header>
+
+    <main class="container checkout-page">
+      <section class="checkout-grid">
+        <article class="panel-card checkout-main">
+          <span class="eyebrow">Paso 3 de 3</span>
+          <h1>Activa el panel privado y deja listo el cobro</h1>
+          <p class="lead">
+            Tu cuenta ya fue validada. Ahora elige el plan, define el medio de pago y prepara la factura
+            antes de entrar al panel de administracion.
+          </p>
+
+          <div class="checkout-steps">
+            <div class="step-pill active">Cuenta creada</div>
+            <div class="step-pill active">Cuenta verificada</div>
+            <div class="step-pill active">Cobro y verificacion</div>
+            <div class="step-pill">Panel activado</div>
+          </div>
+
+          <section class="checkout-block">
+            <div class="card-title">
+              <span class="mini-label">Planes</span>
+              <h2>Escoge tu promocion</h2>
+            </div>
+
+            <div class="plan-grid">
+              <label class="plan-option">
+                <input type="radio" name="plan" value="monthly" checked />
+                <span class="plan-option-copy">
+                  <strong>Mensual</strong>
+                  <span>COP $29.900 / mes</span>
+                  <small>Entrada flexible</small>
+                </span>
+              </label>
+              <label class="plan-option plan-option-featured">
+                <input type="radio" name="plan" value="semiannual" />
+                <span class="plan-option-copy">
+                  <strong>6 meses</strong>
+                  <span>COP $149.900</span>
+                  <small>Antes COP $179.400</small>
+                </span>
+              </label>
+              <label class="plan-option">
+                <input type="radio" name="plan" value="annual" />
+                <span class="plan-option-copy">
+                  <strong>Anual</strong>
+                  <span>COP $299.900</span>
+                  <small>Antes COP $358.800</small>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <form class="checkout-form" id="payment-form">
+            <section class="checkout-block">
+              <div class="card-title">
+                <span class="mini-label">Pasarela</span>
+                <h2>Cobro seguro con Wompi</h2>
+              </div>
+
+              <div class="gateway-card">
+                <div class="gateway-head">
+                  <strong>Checkout oficial de Wompi</strong>
+                  <span class="mini-label">Página segura</span>
+                </div>
+                <p>
+                  El pago se abre en la página segura de Wompi para tarjetas, PSE, Bancolombia y Nequi.
+                  Cuando Wompi confirme la transaccion, activamos tu panel automaticamente.
+                </p>
+                <div class="gateway-chips">
+                  <span class="gateway-chip">Tarjetas debito y credito</span>
+                  <span class="gateway-chip">PSE</span>
+                  <span class="gateway-chip">Botón Bancolombia</span>
+                  <span class="gateway-chip">Nequi</span>
+                  <span class="gateway-chip">Daviplata</span>
+                  <span class="gateway-chip">Efectivo</span>
+                </div>
+                <div class="note-box">
+                  No almacenamos datos sensibles en esta página. El cobro se completa en la ventana
+                  segura de Wompi.
+                </div>
+                <div class="note-box sandbox-box" id="wompi-environment-box">
+                  Estamos revisando el ambiente de Wompi para mostrarte si el pago ira en simulacion o en
+                  cobro real.
+                </div>
+              </div>
+            </section>
+
+            <section class="checkout-block">
+              <div class="card-title">
+                <span class="mini-label">Factura</span>
+                <h2>Datos para confirmar el cobro</h2>
+              </div>
+
+              <div class="form-grid">
+                <label>
+                  Nombre del pagador
+                  <input type="text" name="payerName" id="payer-name" placeholder="Nombre completo" />
+                </label>
+                <label>
+                  Correo para factura
+                  <input
+                    type="email"
+                    name="invoiceEmail"
+                    id="invoice-email"
+                    placeholder="facturacion@negocio.com"
+                  />
+                </label>
+                <label class="full-width">
+                  Recordatorio
+                  <input type="text" value="Completa el pago en Wompi y vuelve al panel." disabled />
+                </label>
+              </div>
+
+              <div class="note-box">
+                El backend genera la referencia, la firma de integridad y la URL de retorno antes de
+                abrir Wompi.
+              </div>
+            </section>
+
+            <button class="primary-button wide" type="submit">Continuar con Wompi</button>
+          </form>
+
+          <div class="success-box" id="payment-feedback">
+            Completa el plan y los datos de factura para abrir el checkout seguro de Wompi.
+          </div>
+        </article>
+
+        <aside class="panel-card checkout-summary">
+          <div class="card-title">
+            <span class="mini-label">Resumen</span>
+            <h2 id="checkout-business-name">Tu negocio</h2>
+          </div>
+
+          <div class="summary-stack">
+            <div class="summary-row">
+              <span>Plan elegido</span>
+              <strong id="summary-plan-name">Mensual</strong>
+            </div>
+            <div class="summary-row">
+              <span>Total</span>
+              <strong id="summary-plan-total">COP $29.900</strong>
+            </div>
+            <div class="summary-row">
+              <span>Factura a</span>
+              <strong id="summary-owner-email">Sin correo</strong>
+            </div>
+            <div class="summary-row">
+              <span>Estado</span>
+              <strong id="summary-plan-status">Pendiente de verificacion</strong>
+            </div>
+          </div>
+
+          <div class="promo-banner">
+            <strong>Promocion de lanzamiento</strong>
+            <span>Los planes de 6 meses y anual ya incluyen descuento sobre el valor mensual.</span>
+          </div>
+
+          <div class="invoice-preview">
+            <span class="mini-label">Factura</span>
+            <strong id="invoice-number">Se generara al confirmar</strong>
+            <span id="invoice-copy">La factura quedara asociada al correo del negocio.</span>
+          </div>
+          <div class="note-box">
+            Cuando Wompi confirme el pago, el sistema redirige automaticamente al panel.
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./js/app-core.js?v=20260406b"></script>
+    <script src="./js/checkout-page.js?v=20260406b"></script>
+    <script src="./js/main.js?v=20260406b"></script>
+  </body>
+</html>

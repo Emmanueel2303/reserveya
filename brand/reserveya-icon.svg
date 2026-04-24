@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="ryGradient" x1="96" y1="88" x2="408" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0D6B63"/>
+      <stop offset="1" stop-color="#125B96"/>
+    </linearGradient>
+    <filter id="shadow" x="52" y="56" width="408" height="408" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#122337" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="120" fill="#F7F0E5"/>
+  <g filter="url(#shadow)">
+    <rect x="88" y="88" width="336" height="336" rx="96" fill="url(#ryGradient)"/>
+  </g>
+
+  <text x="256" y="290" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="126" font-weight="800">RY</text>
+</svg>

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReserveYa | Panel del negocio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260406c" />
+  </head>
+  <body data-page="dashboard">
+    <header class="app-topbar">
+      <a class="brand" href="./index.html" aria-label="ReserveYa inicio">
+        <span class="brand-mark">RY</span>
+        <span>
+          <strong>ReserveYa</strong>
+          <small>Panel del negocio</small>
+        </span>
+      </a>
+
+      <div class="app-topbar-actions">
+        <a class="ghost-button" id="public-link" href="./booking.html" target="_blank" rel="noopener">
+          Ver página pública
+        </a>
+        <a class="ghost-button" id="logout-link" href="./auth.html#login">Cerrar sesión</a>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="sidebar panel-card">
+        <div class="sidebar-block">
+          <span class="mini-label">Configuración</span>
+          <h2 class="sidebar-title" id="sidebar-business-name">Tu negocio</h2>
+          <p class="sidebar-copy">
+            Ajusta marca, textos, horarios y cobro antes de compartir tu página pública.
+          </p>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#negocio">Datos del negocio</a>
+          <a href="#configuracion">Personalización pública</a>
+          <a href="#verificacion">Verificación</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#equipo">Equipo</a>
+          <a href="#resenas">Reseñas</a>
+          <a href="#whatsapp-automation">WhatsApp</a>
+          <a href="#horarios">Horarios</a>
+          <a href="#facturacion">Cobro y plan</a>
+          <a href="#reservas">Reservas recientes</a>
+          <a href="#facturas-historial">Facturas</a>
+        </nav>
+
+        <div class="sidebar-status">
+          <span class="mini-label">Estado</span>
+          <strong id="sidebar-plan-name">Plan pendiente</strong>
+          <p id="sidebar-plan-status">Activa el cobro para abrir el panel completo.</p>
+          <a class="ghost-button wide" href="./checkout.html" id="billing-link">Gestionar cobro</a>
+        </div>
+      </aside>
+
+      <section class="app-content">
+        <section class="panel-card app-head">
+          <div>
+            <span class="mini-label">Panel privado</span>
+            <h1>Configura y publica la experiencia completa de tu negocio</h1>
+            <p class="lead">
+              Aquí personalizas datos, servicios, horarios, textos y cobro antes de compartir tu link con
+              clientes.
+            </p>
+          </div>
+          <div class="head-actions">
+            <div class="price-chip" id="active-plan-chip">Plan pendiente</div>
+            <button class="primary-button" id="save-config" type="button">Guardar cambios</button>
+          </div>
+        </section>
+
+        <section class="grid-two business-overview-grid">
+          <article class="panel-card business-details-card" id="negocio">
+            <div class="card-title">
+              <span class="mini-label">Identidad</span>
+              <h2>Datos del negocio</h2>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                Nombre del negocio
+                <input type="text" data-field="businessName" />
+              </label>
+              <label>
+                Nombre del propietario
+                <input type="text" data-field="ownerName" />
+              </label>
+              <label>
+                Categoría
+                <input type="text" data-field="category" />
+              </label>
+              <label>
+                Correo del negocio
+                <input type="email" data-field="ownerEmail" />
+              </label>
+              <label>
+                Ciudad
+                <input type="text" data-field="city" />
+              </label>
+              <label>
+                Dirección
+                <input type="text" data-field="address" />
+              </label>
+              <label>
+                WhatsApp
+                <input type="text" data-field="whatsapp" />
+              </label>
+              <label>
+                Etiqueta superior
+                <input type="text" data-field="coverTag" />
+              </label>
+              <label class="full-width">
+                Titular corto de la página pública
+                <input type="text" data-field="publicHeadline" />
+              </label>
+              <label class="full-width">
+                Mensaje inicial para clientes
+                <input type="text" data-field="publicSubheadline" />
+              </label>
+              <label>
+                Slug público
+                <input type="text" data-field="publicSlug" placeholder="tu-negocio" />
+              </label>
+              <label class="full-width">
+                Imagen de portada URL
+                <input type="text" data-field="coverImage" placeholder="https://..." />
+              </label>
+              <label class="full-width">
+                Subir portada
+                <input type="file" id="cover-image-upload" accept="image/*" />
+              </label>
+              <div class="image-upload-preview full-width" id="cover-image-preview">
+                No hay portada cargada todav?a.
+              </div>
+              <label class="full-width">
+                Descripción
+                <textarea rows="4" data-field="about"></textarea>
+              </label>
+            </div>
+          </article>
+
+          <article class="panel-card preview-panel">
+            <div class="card-title">
+              <span class="mini-label">Vista previa</span>
+              <h2>Así se verá tu página pública</h2>
+            </div>
+
+            <div class="public-preview" id="preview-hero">
+              <span class="tag-pill" data-bind="coverTag"></span>
+              <h3 data-bind="businessName"></h3>
+              <p class="preview-headline" data-bind="publicHeadline"></p>
+              <p data-bind="categoryCity"></p>
+              <p data-bind="about"></p>
+              <div class="preview-meta">
+                <span data-bind="bookingPanelLabel"></span>
+                <span data-bind="supportMessage"></span>
+              </div>
+              <div class="preview-services" id="preview-services"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel-card" id="configuracion">
+          <div class="card-title">
+            <span class="mini-label">Configuración amplia</span>
+            <h2>Personaliza lo que el cliente va a ver</h2>
+            <p class="section-copy">
+              Ajusta mensajes, apoyo comercial y comportamiento de la reserva pública sin tocar código.
+            </p>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Etiqueta del bloque de reserva
+              <input type="text" data-field="bookingPanelLabel" />
+            </label>
+            <label>
+              Nota de confirmación
+              <input type="text" data-field="confirmationNote" />
+            </label>
+            <label>
+              Mensaje corto de portada
+              <input type="text" data-field="coverTag" />
+            </label>
+            <label class="full-width">
+              Mensaje de soporte
+              <textarea rows="3" data-field="supportMessage"></textarea>
+            </label>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>Pedir correo opcional</span>
+              <input type="checkbox" data-setting="optionalEmail" />
+            </label>
+            <label class="toggle-row">
+              <span>Permitir domicilio</span>
+              <input type="checkbox" data-setting="allowHomeService" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-card" id="verificacion">
+          <div class="card-title">
+            <span class="mini-label">Seguridad</span>
+            <h2>Verificación por correo</h2>
+            <p class="section-copy">
+              La cuenta ya puede registrarse, cobrar y operar. Si quieres, aquí validas después el correo
+              del negocio.
+            </p>
+          </div>
+
+          <div class="whatsapp-automation-grid">
+            <article class="whatsapp-status-card verification-status-card">
+              <span class="mini-label status-chip" id="verification-status-chip">Pendiente</span>
+              <h3 id="verification-status-title">Valida tu correo cuando quieras</h3>
+              <p id="verification-status-copy">
+                Envía un código al correo del negocio y confírmalo desde este mismo panel.
+              </p>
+
+              <div class="whatsapp-status-list">
+                <div class="billing-row">
+                  <span>Correo actual</span>
+                  <strong id="verification-email-display">Sin correo</strong>
+                </div>
+                <div class="billing-row">
+                  <span>Método</span>
+                  <strong>Correo</strong>
+                </div>
+                <div class="billing-row">
+                  <span>Verificado el</span>
+                  <strong id="verification-verified-at">Pendiente</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="whatsapp-status-card verification-status-card">
+              <div class="note-box verification-channel-box">
+                <strong id="dashboard-verification-meta">Correo del negocio pendiente por validar.</strong>
+                <span id="dashboard-verification-expiry">Todavía no has solicitado un código.</span>
+              </div>
+
+              <label>
+                Código de verificación
+                <input
+                  type="text"
+                  id="dashboard-verification-code"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="6"
+                  placeholder="123456"
+                />
+              </label>
+
+              <div class="verification-actions">
+                <button class="ghost-button wide" type="button" id="dashboard-send-verification">
+                  Enviar código al correo
+                </button>
+                <button class="primary-button wide" type="button" id="dashboard-confirm-verification">
+                  Confirmar correo
+                </button>
+              </div>
+
+              <p class="form-help">
+                Solo usamos correo como canal de verificación. Si cambias el email del negocio, guarda y
+                luego pide un nuevo código.
+              </p>
+
+              <div class="note-box" id="dashboard-verification-note">
+                Cuando SMTP esté activo en el servidor, desde aquí podrás validar el correo.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-card" id="whatsapp-automation">
+          <div class="card-title">
+            <span class="mini-label">Automatización</span>
+            <h2>WhatsApp y recordatorios</h2>
+            <p class="section-copy">
+              Los mensajes se envían al número que el cliente escribe al reservar. Desde aquí decides
+              qué movimientos quieres avisar y con cuánta anticipación.
+            </p>
+          </div>
+
+          <div class="whatsapp-automation-grid">
+            <article class="whatsapp-status-card">
+              <span class="mini-label status-chip" id="whatsapp-connection-badge">Canal pendiente</span>
+              <h3 id="whatsapp-connection-title">Conecta WhatsApp del servidor</h3>
+              <p id="whatsapp-connection-copy">
+                Cuando el canal esté activo, ReserveYa podrá enviar avisos automáticos a cada reserva.
+              </p>
+
+              <div class="whatsapp-status-list">
+                <div class="billing-row">
+                  <span>Reserva creada</span>
+                  <strong id="whatsapp-event-created">Apagado</strong>
+                </div>
+                <div class="billing-row">
+                  <span>Cambios de estado</span>
+                  <strong id="whatsapp-event-updates">Apagado</strong>
+                </div>
+                <div class="billing-row">
+                  <span>Recordatorio previo</span>
+                  <strong id="whatsapp-event-reminders">Apagado</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="whatsapp-status-card">
+              <div class="form-grid">
+                <label>
+                  Anticipación del recordatorio
+                  <input
+                    type="number"
+                    min="15"
+                    max="1440"
+                    step="15"
+                    data-setting-number="reminderLeadMinutes"
+                  />
+                </label>
+              </div>
+
+              <p class="form-help" id="whatsapp-reminder-summary">
+                Recordatorio 120 min antes de la cita.
+              </p>
+
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span>WhatsApp al agendar reserva</span>
+                  <input type="checkbox" data-setting="notifyBookingCreatedWhatsapp" />
+                </label>
+                <label class="toggle-row">
+                  <span>WhatsApp al cambiar el estado</span>
+                  <input type="checkbox" data-setting="notifyBookingUpdatesWhatsapp" />
+                </label>
+                <label class="toggle-row">
+                  <span>Recordatorio automático antes de la cita</span>
+                  <input type="checkbox" data-setting="notifyBookingRemindersWhatsapp" />
+                </label>
+              </div>
+
+              <div class="note-box" id="whatsapp-config-note">
+                Cuando conectemos Twilio WhatsApp Messaging, desde aquí podrás activar mensajes al cliente
+                por cada movimiento de la reserva.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-card" id="servicios">
+          <div class="card-title">
+            <span class="mini-label">Catálogo</span>
+            <h2>Servicios y modalidad</h2>
+            <p class="section-copy">
+              Presenta cada servicio con foto, badge, precio y descripción para vender mejor desde la página pública.
+            </p>
+          </div>
+
+          <div class="editor-grid">
+            <article class="service-editor">
+              <h3>Servicio 1</h3>
+              <label>Nombre <input type="text" data-service-index="0" data-key="name" /></label>
+              <label>Precio <input type="text" data-service-index="0" data-key="price" /></label>
+              <label>Duración <input type="text" data-service-index="0" data-key="duration" /></label>
+              <label>Badge <input type="text" data-service-index="0" data-key="badge" /></label>
+              <label>Imagen URL <input type="text" data-service-index="0" data-key="image" /></label>
+              <label>Subir imagen <input type="file" data-service-upload="0" accept="image/*" /></label>
+              <div class="image-upload-preview" data-service-preview="0">Sin imagen del servicio.</div>
+              <label>Modalidad
+                <select data-service-index="0" data-key="mode">
+                  <option value="local">En local</option>
+                  <option value="domicilio">A domicilio</option>
+                </select>
+              </label>
+              <label>Descripción <textarea rows="3" data-service-index="0" data-key="description"></textarea></label>
+            </article>
+
+            <article class="service-editor">
+              <h3>Servicio 2</h3>
+              <label>Nombre <input type="text" data-service-index="1" data-key="name" /></label>
+              <label>Precio <input type="text" data-service-index="1" data-key="price" /></label>
+              <label>Duración <input type="text" data-service-index="1" data-key="duration" /></label>
+              <label>Badge <input type="text" data-service-index="1" data-key="badge" /></label>
+              <label>Imagen URL <input type="text" data-service-index="1" data-key="image" /></label>
+              <label>Subir imagen <input type="file" data-service-upload="1" accept="image/*" /></label>
+              <div class="image-upload-preview" data-service-preview="1">Sin imagen del servicio.</div>
+              <label>Modalidad
+                <select data-service-index="1" data-key="mode">
+                  <option value="local">En local</option>
+                  <option value="domicilio">A domicilio</option>
+                </select>
+              </label>
+              <label>Descripción <textarea rows="3" data-service-index="1" data-key="description"></textarea></label>
+            </article>
+
+            <article class="service-editor">
+              <h3>Servicio 3</h3>
+              <label>Nombre <input type="text" data-service-index="2" data-key="name" /></label>
+              <label>Precio <input type="text" data-service-index="2" data-key="price" /></label>
+              <label>Duración <input type="text" data-service-index="2" data-key="duration" /></label>
+              <label>Badge <input type="text" data-service-index="2" data-key="badge" /></label>
+              <label>Imagen URL <input type="text" data-service-index="2" data-key="image" /></label>
+              <label>Subir imagen <input type="file" data-service-upload="2" accept="image/*" /></label>
+              <div class="image-upload-preview" data-service-preview="2">Sin imagen del servicio.</div>
+              <label>Modalidad
+                <select data-service-index="2" data-key="mode">
+                  <option value="local">En local</option>
+                  <option value="domicilio">A domicilio</option>
+                </select>
+              </label>
+              <label>Descripción <textarea rows="3" data-service-index="2" data-key="description"></textarea></label>
+            </article>
+          </div>
+
+          <p class="note-box">
+            Puedes pegar una URL o subir una imagen local. La app la optimiza para dejarla lista en tu página pública.
+          </p>
+        </section>
+
+        <section class="panel-card" id="portafolio">
+          <div class="card-title">
+            <span class="mini-label">Imagen de marca</span>
+            <h2>Portafolio visual</h2>
+            <p class="section-copy">
+              Sube fotos de resultados, espacio o trabajos destacados para que tu perfil se vea mas premium.
+            </p>
+          </div>
+
+          <div class="editor-grid review-editor-grid">
+            <article class="service-editor review-editor">
+              <h3>Foto 1</h3>
+              <label>Titulo <input type="text" data-portfolio-index="0" data-key="title" /></label>
+              <label>Imagen URL <input type="text" data-portfolio-index="0" data-key="image" /></label>
+              <label>Subir imagen <input type="file" data-portfolio-upload="0" accept="image/*" /></label>
+              <div class="image-upload-preview" data-portfolio-preview="0">Sin foto todavía.</div>
+            </article>
+
+            <article class="service-editor review-editor">
+              <h3>Foto 2</h3>
+              <label>Titulo <input type="text" data-portfolio-index="1" data-key="title" /></label>
+              <label>Imagen URL <input type="text" data-portfolio-index="1" data-key="image" /></label>
+              <label>Subir imagen <input type="file" data-portfolio-upload="1" accept="image/*" /></label>
+              <div class="image-upload-preview" data-portfolio-preview="1">Sin foto todavía.</div>
+            </article>
+
+            <article class="service-editor review-editor">
+              <h3>Foto 3</h3>
+              <label>Titulo <input type="text" data-portfolio-index="2" data-key="title" /></label>
+              <label>Imagen URL <input type="text" data-portfolio-index="2" data-key="image" /></label>
+              <label>Subir imagen <input type="file" data-portfolio-upload="2" accept="image/*" /></label>
+              <div class="image-upload-preview" data-portfolio-preview="2">Sin foto todavía.</div>
+            </article>
+
+            <article class="service-editor review-editor">
+              <h3>Foto 4</h3>
+              <label>Titulo <input type="text" data-portfolio-index="3" data-key="title" /></label>
+              <label>Imagen URL <input type="text" data-portfolio-index="3" data-key="image" /></label>
+              <label>Subir imagen <input type="file" data-portfolio-upload="3" accept="image/*" /></label>
+              <div class="image-upload-preview" data-portfolio-preview="3">Sin foto todavía.</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-card" id="equipo">
+          <div class="card-title">
+            <span class="mini-label">Talento</span>
+            <h2>Equipo y especialistas</h2>
+            <p class="section-copy">
+              Muestra a quienes atienden para que la p?gina se sienta m?s humana, confiable y premium.
+            </p>
+          </div>
+
+          <div class="editor-grid review-editor-grid">
+            <article class="service-editor review-editor">
+              <h3>Persona 1</h3>
+              <label>Nombre <input type="text" data-team-index="0" data-key="name" /></label>
+              <label>Rol <input type="text" data-team-index="0" data-key="role" placeholder="Barbero senior" /></label>
+              <label>Imagen URL <input type="text" data-team-index="0" data-key="image" /></label>
+              <label>Subir foto <input type="file" data-team-upload="0" accept="image/*" /></label>
+              <div class="image-upload-preview" data-team-preview="0">Sin foto del equipo.</div>
+              <label>Bio <textarea rows="3" data-team-index="0" data-key="bio"></textarea></label>
+            </article>
+
+            <article class="service-editor review-editor">
+              <h3>Persona 2</h3>
+              <label>Nombre <input type="text" data-team-index="1" data-key="name" /></label>
+              <label>Rol <input type="text" data-team-index="1" data-key="role" placeholder="Estilista" /></label>
+              <label>Imagen URL <input type="text" data-team-index="1" data-key="image" /></label>
+              <label>Subir foto <input type="file" data-team-upload="1" accept="image/*" /></label>
+              <div class="image-upload-preview" data-team-preview="1">Sin foto del equipo.</div>
+              <label>Bio <textarea rows="3" data-team-index="1" data-key="bio"></textarea></label>
+            </article>
+
+            <article class="service-editor review-editor">
+              <h3>Persona 3</h3>
+              <label>Nombre <input type="text" data-team-index="2" data-key="name" /></label>
+              <label>Rol <input type="text" data-team-index="2" data-key="role" placeholder="Especialista premium" /></label>
+              <label>Imagen URL <input type="text" data-team-index="2" data-key="image" /></label>
+              <label>Subir foto <input type="file" data-team-upload="2" accept="image/*" /></label>
+              <div class="image-upload-preview" data-team-preview="2">Sin foto del equipo.</div>
+              <label>Bio <textarea rows="3" data-team-index="2" data-key="bio"></textarea></label>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-card" id="resenas">
+          <div class="card-title">
+            <span class="mini-label">Confianza</span>
+            <h2>Reseñas y prueba social</h2>
+            <p class="section-copy">
+              Agrega comentarios reales para que tu p?gina publique m?s confianza y se vea m?s completa.
+            </p>
+          </div>
+
+          <div class="editor-grid review-editor-grid">
+            <article class="service-editor review-editor">
+              <h3>Reseña 1</h3>
+              <label>Cliente <input type="text" data-review-index="0" data-key="name" /></label>
+              <label>Ciudad <input type="text" data-review-index="0" data-key="city" /></label>
+              <label>Avatar o iniciales <input type="text" data-review-index="0" data-key="avatar" maxlength="6" /></label>
+              <label>Foto URL <input type="text" data-review-index="0" data-key="photo" /></label>
+              <label>Subir foto <input type="file" data-review-upload="0" accept="image/*" /></label>
+              <div class="image-upload-preview" data-review-preview="0">Sin foto del cliente.</div>
+              <label>Puntaje
+                <select data-review-index="0" data-key="rating">
+                  <option value="5">5 estrellas</option>
+                  <option value="4">4 estrellas</option>
+                  <option value="3">3 estrellas</option>
+                  <option value="2">2 estrellas</option>
+                  <option value="1">1 estrella</option>
+                </select>
+              </label>
+              <label>Fecha visible <input type="text" data-review-index="0" data-key="dateLabel" placeholder="marzo 2026" /></label>
+              <label>Comentario <textarea rows="4" data-review-index="0" data-key="content"></textarea></label>
+            </article>
+
+            <article class="service-editor review-editor">
+              <h3>Reseña 2</h3>
+              <label>Cliente <input type="text" data-review-index="1" data-key="name" /></label>
+              <label>Ciudad <input type="text" data-review-index="1" data-key="city" /></label>
+              <label>Avatar o iniciales <input type="text" data-review-index="1" data-key="avatar" maxlength="6" /></label>
+              <label>Foto URL <input type="text" data-review-index="1" data-key="photo" /></label>
+              <label>Subir foto <input type="file" data-review-upload="1" accept="image/*" /></label>
+              <div class="image-upload-preview" data-review-preview="1">Sin foto del cliente.</div>
+              <label>Puntaje
+                <select data-review-index="1" data-key="rating">
+                  <option value="5">5 estrellas</option>
+                  <option value="4">4 estrellas</option>
+                  <option value="3">3 estrellas</option>
+                  <option value="2">2 estrellas</option>
+                  <option value="1">1 estrella</option>
+                </select>
+              </label>
+              <label>Fecha visible <input type="text" data-review-index="1" data-key="dateLabel" placeholder="abril 2026" /></label>
+              <label>Comentario <textarea rows="4" data-review-index="1" data-key="content"></textarea></label>
+            </article>
+
+            <article class="service-editor review-editor">
+              <h3>Reseña 3</h3>
+              <label>Cliente <input type="text" data-review-index="2" data-key="name" /></label>
+              <label>Ciudad <input type="text" data-review-index="2" data-key="city" /></label>
+              <label>Avatar o iniciales <input type="text" data-review-index="2" data-key="avatar" maxlength="6" /></label>
+              <label>Foto URL <input type="text" data-review-index="2" data-key="photo" /></label>
+              <label>Subir foto <input type="file" data-review-upload="2" accept="image/*" /></label>
+              <div class="image-upload-preview" data-review-preview="2">Sin foto del cliente.</div>
+              <label>Puntaje
+                <select data-review-index="2" data-key="rating">
+                  <option value="5">5 estrellas</option>
+                  <option value="4">4 estrellas</option>
+                  <option value="3">3 estrellas</option>
+                  <option value="2">2 estrellas</option>
+                  <option value="1">1 estrella</option>
+                </select>
+              </label>
+              <label>Fecha visible <input type="text" data-review-index="2" data-key="dateLabel" placeholder="mayo 2026" /></label>
+              <label>Comentario <textarea rows="4" data-review-index="2" data-key="content"></textarea></label>
+            </article>
+          </div>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel-card" id="horarios">
+            <div class="card-title">
+              <span class="mini-label">Agenda</span>
+              <h2>Horarios de atención</h2>
+            </div>
+
+            <div class="schedule-grid" id="schedule-grid"></div>
+          </article>
+
+          <article class="panel-card" id="facturacion">
+            <div class="card-title">
+              <span class="mini-label">Cobro y plan</span>
+              <h2>Estado de la activación</h2>
+            </div>
+
+            <div class="billing-grid">
+              <div class="billing-row">
+                <span>Plan</span>
+                <strong id="billing-plan-name">Pendiente</strong>
+              </div>
+              <div class="billing-row">
+                <span>Estado</span>
+                <strong id="billing-status">Pendiente</strong>
+              </div>
+              <div class="billing-row">
+                <span>Método</span>
+                <strong id="billing-method">Sin definir</strong>
+              </div>
+              <div class="billing-row">
+                <span>Factura</span>
+                <strong id="billing-invoice">Pendiente</strong>
+              </div>
+              <div class="billing-row">
+                <span>Correo factura</span>
+                <strong id="billing-email">Sin correo</strong>
+              </div>
+              <div class="billing-row">
+                <span>Último cobro</span>
+                <strong id="billing-date">A?n no registrado</strong>
+              </div>
+              <div class="billing-row">
+                <span>Próxima renovación</span>
+                <strong id="billing-next-date">Pendiente</strong>
+              </div>
+              <div class="billing-row">
+                <span>Promoción</span>
+                <strong id="billing-promo">Sin promo</strong>
+              </div>
+            </div>
+
+            <p class="note-box" id="save-status">
+              Cada cambio se puede guardar y abrir en la página pública para ver el resultado.
+            </p>
+
+            <div class="head-actions billing-actions">
+              <a class="primary-button" href="./checkout.html">Ir a cobro</a>
+              <a
+                class="ghost-button"
+                id="billing-public-link"
+                href="./booking.html"
+                target="_blank"
+                rel="noopener"
+              >
+                Abrir página pública
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel-card" id="reservas">
+            <div class="card-title">
+              <span class="mini-label">Reservas</span>
+              <h2>Actividad reciente</h2>
+              <p class="section-copy">
+                Aquí verás las últimas solicitudes hechas desde tu página pública.
+              </p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span>Total</span>
+                <strong id="stats-bookings-total">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Pendientes</span>
+                <strong id="stats-bookings-pending">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Última</span>
+                <strong id="stats-last-booking">Sin reservas</strong>
+              </div>
+            </div>
+
+            <div class="booking-list" id="booking-list">
+              <div class="empty-state">Todavía no hay reservas registradas.</div>
+            </div>
+          </article>
+
+          <article class="panel-card" id="facturas-historial">
+            <div class="card-title">
+              <span class="mini-label">Facturas</span>
+              <h2>Historial de comprobantes</h2>
+              <p class="section-copy">
+                Esta zona resume la última factura y las renovaciones que vayas registrando.
+              </p>
+            </div>
+
+            <div class="billing-grid">
+              <div class="billing-row">
+                <span>Link público</span>
+                <strong id="public-link-display">Pendiente</strong>
+              </div>
+            </div>
+
+            <div class="invoice-list" id="invoice-list">
+              <div class="empty-state">Aún no hay comprobantes guardados.</div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="./js/app-core.js?v=20260406c"></script>
+    <script src="./js/dashboard-page.js?v=20260406c"></script>
+    <script src="./js/main.js?v=20260406c"></script>
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
